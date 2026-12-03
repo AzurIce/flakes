@@ -65,40 +65,6 @@ let
           --replace-fail 'alvr::EncodePipelineNvEnc::~EncodePipelineNvEnc() {' \
             'alvr::EncodePipelineNvEnc::~EncodePipelineNvEnc() {
       avcodec_free_context(&encoder_ctx);'
-        # 临时黑屏诊断：记录实际提交层及纹理；marker 可在运行中关闭 warp 做对照。
-        substituteInPlace alvr/server_openvr/cpp/platform/linux/OvrDirectModeComponent.cpp \
-          --replace-fail '    m_submitLayer = 0;' '
-      static unsigned long diagFrame = 0;
-      if ((diagFrame++ % 360) == 0) {
-          if (FILE* f = fopen("/tmp/alvr-directmode-diagnostic.log", "a")) {
-              fprintf(f, "frame=%lu layers=%d sync=%llu state=%d\n", diagFrame, m_submitLayer, (unsigned long long)syncTexture, (int)m_encoderState.load());
-              for (int l = 0; l < m_submitLayer; ++l) {
-                  for (int e = 0; e < 2; ++e) {
-                      auto const& eye = m_submitLayers[l][e];
-                      auto it = m_handleMap.find(eye.hTexture);
-                      fprintf(f, " layer=%d eye=%d handle=%llu bounds=%g,%g,%g,%g", l, e, (unsigned long long)eye.hTexture, eye.bounds.uMin, eye.bounds.vMin, eye.bounds.uMax, eye.bounds.vMax);
-                      if (it != m_handleMap.end()) {
-                          auto const& r = *it->second.first;
-                          fprintf(f, " pid=%u size=%ux%u format=%u slot=%u", r.pid, r.textDesc.nWidth, r.textDesc.nHeight, r.textDesc.nFormat, it->second.second);
-                      }
-                      fprintf(f, "\n");
-                  }
-              }
-              fclose(f);
-          }
-      }
-      m_submitLayer = 0;' \
-          --replace-fail 'if (enc.warpCapable()) {' \
-            'if (enc.warpCapable() && access("/tmp/alvr-disable-warp", F_OK) != 0) {' \
-          --replace-fail '            enc.present(job.leftIdx, job.rightIdx, stampTimestampNs, warpParams, job.waitFds);' '
-              static unsigned long diagEncoded = 0;
-              if ((diagEncoded++ % 360) == 0) {
-                  if (FILE* f = fopen("/tmp/alvr-directmode-diagnostic.log", "a")) {
-                      fprintf(f, "encoded=%lu slots=%u,%u warp=%u timestamp=%llu -> %llu\n", diagEncoded, job.leftIdx, job.rightIdx, warpParams.enabled, (unsigned long long)job.targetTimestampNs, (unsigned long long)stampTimestampNs);
-                      fclose(f);
-                  }
-              }
-              enc.present(job.leftIdx, job.rightIdx, stampTimestampNs, warpParams, job.waitFds);'
         substituteInPlace alvr/common/src/version.rs \
           --replace-fail 'Version::parse(env!("CARGO_PKG_VERSION"))' \
             'Version::parse(concat!(env!("CARGO_PKG_VERSION"), "+nightly.2026.11.06"))'
@@ -132,17 +98,6 @@ let
       patchelf --add-rpath ${pkgs.lib.makeLibraryPath [ pkgs.vulkan-loader ]} $out/bin/alvr_dashboard
     '';
   });
-
-  # 单独固定新版 GE-Proton，不为此更新整套 nixpkgs。
-  geProton = pkgs.proton-ge-bin.overrideAttrs (_: {
-    version = "GE-Proton11-12";
-    toolName = "GE-Proton11-12-x86_64";
-    steamDisplayName = "GE-Proton11-12";
-    src = pkgs.fetchzip {
-      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-12/GE-Proton11-12-x86_64.tar.gz";
-      hash = "sha256-i20g9lDz7bR0SXWmvHZHztN4m8AHkcD0/OVGSC4ZzI8=";
-    };
-  });
 in
 {
   programs.steam = {
@@ -150,7 +105,7 @@ in
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     extraCompatPackages = with pkgs; [
-      geProton
+      proton-ge-bin
       dwproton-bin
     ];
   };

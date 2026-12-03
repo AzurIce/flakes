@@ -8,6 +8,14 @@ inputs@{
 nixpkgs.lib.nixosSystem {
   specialArgs = inputs;
   modules = [
+    inputs.lian-li-linux.nixosModules.default
+    {
+      services.lian-li-linux = {
+        enable = true;
+        userService.enable = true;
+        evdi.enable = true;
+      };
+    }
     { nixpkgs.hostPlatform = inputs.system; }
     ./configuration.nix
     ../../modules/core.nix

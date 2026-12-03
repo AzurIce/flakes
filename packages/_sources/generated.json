@@ -8,11 +8,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-gWcFAca314TvK5pisy2gMegaDqwPUOvZM9CplW177Hc=",
+            "sha256": "sha256-0RrbmhPSG8X1FIhZJCB68OhompeDKFUOOkOJWmlgPYk=",
             "type": "url",
-            "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1117.31558_arm64.deb"
+            "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1120.50957_arm64.deb"
         },
-        "version": "26.1117.31558"
+        "version": "26.1120.50957"
     },
     "chatgpt-x86_64-linux": {
         "cargoLock": null,
@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-bAcgYxT3i8G+URRFmeAdJ4CKUfeOXXjD3rHGgPcEPAM=",
+            "sha256": "sha256-6Ks435bWBw/V1FgqYGSQY3coJDu1Kentrhmz8KbmZNI=",
             "type": "url",
-            "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1117.31558_amd64.deb"
+            "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1120.50957_amd64.deb"
         },
-        "version": "26.1117.31558"
+        "version": "26.1120.50957"
     },
     "clipvault-aarch64-linux": {
         "cargoLock": null,
@@ -83,11 +83,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-jzJctk0ggcSI1IfxtxkGLkywdIUkvOD+9aoZacnErcg=",
+            "sha256": "sha256-YimVlIaEO/rpMpjCybj+XOG7nKLpM5J9oDBKfcPZMSo=",
             "type": "url",
             "url": "https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage"
         },
-        "version": "1.4.2"
+        "version": "1.5.1"
     },
     "photocraft-aarch64-linux": {
         "cargoLock": null,
@@ -128,11 +128,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ZCkoe3rpjXJuxXeBXRT9aA58WH6J7MUVO0oUXcStujM=",
+            "sha256": "sha256-/5WprhYKVbsEF7NQMahsP6UrOSFpmfulQLU1aPLvxus=",
             "type": "url",
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.6.0/pi-darwin-arm64.tar.gz"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-darwin-arm64.tar.gz"
         },
-        "version": "1.6.0"
+        "version": "1.7.0"
     },
     "pi-aarch64-linux": {
         "cargoLock": null,
@@ -143,11 +143,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-VARUe5c5vlltUK5xQsUlNYmejn3Tenus6b5ZPgNVtGg=",
+            "sha256": "sha256-zSCc/JD7lPtLAMzXhajWSkoVT5JOUviP6+ts821cmiQ=",
             "type": "url",
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.6.0/pi-linux-arm64.tar.gz"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-linux-arm64.tar.gz"
         },
-        "version": "1.6.0"
+        "version": "1.7.0"
     },
     "pi-x86_64-darwin": {
         "cargoLock": null,
@@ -158,11 +158,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-W2nNh8OwDnTM4tFJnfO3oexzYy8Rq/ZGltEQ8PTcQZI=",
+            "sha256": "sha256-Qn0D7SDRTd7dvmEPVsx6ST9YgPWADg7K4XQoSgqcRpE=",
             "type": "url",
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.6.0/pi-darwin-x64.tar.gz"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-darwin-x64.tar.gz"
         },
-        "version": "1.6.0"
+        "version": "1.7.0"
     },
     "pi-x86_64-linux": {
         "cargoLock": null,
@@ -173,11 +173,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-73fb5DebO960JaHhuGL6PJFcJVAA3+SWXJju6WpXZdE=",
+            "sha256": "sha256-QvftZ+g/cn/lHdJ0bVDcRcfReEFZqVGClqKCQCrGj0o=",
             "type": "url",
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.6.0/pi-linux-x64.tar.gz"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.7.0/pi-linux-x64.tar.gz"
         },
-        "version": "1.6.0"
+        "version": "1.7.0"
     },
     "raddbg": {
         "cargoLock": null,
@@ -203,11 +203,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-6M8IyfqVTpmPyIaMI/qOX1GM25VTSI7CJ7MaO7aQMVA=",
+            "sha256": "sha256-pBYmHbMRbFwrjGaWVi0SR3r9dtwP8z+3WlpGKENV1eo=",
             "type": "url",
-            "url": "https://registry.npmjs.org/rea-agents/-/rea-agents-6.10.1.tgz"
+            "url": "https://registry.npmjs.org/rea-agents/-/rea-agents-7.0.0.tgz"
         },
-        "version": "6.10.1"
+        "version": "7.0.0"
     },
     "splitrail-aarch64-darwin": {
         "cargoLock": null,
@@ -298,35 +298,5 @@
             "url": "https://static-openapi.stepfun.com/stepcode/0.1.8/step-0.1.8-linux-x64.tar.gz"
         },
         "version": "0.1.8"
-    },
-    "t3code-aarch64-linux": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "t3code-aarch64-linux",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-PKGk5Uh5Tjn6EQJ9OfXmo1EBVMSb13F1axdEodWoBOA=",
-            "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.12/T3-Code-0.1.12-arm64.deb"
-        },
-        "version": "0.1.12"
-    },
-    "t3code-x86_64-linux": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "t3code-x86_64-linux",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-wco+ZW4SuhA3dRPpu+IKURJUDNqWAeIccLhbp8U/Gyk=",
-            "type": "url",
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.12/T3-Code-0.1.12-amd64.deb"
-        },
-        "version": "0.1.12"
     }
 }

@@ -14,36 +14,15 @@ let
     .devDependencies.electron;
   electronMajor = pkgs.lib.versions.major (pkgs.lib.removePrefix "^" electronSpec);
 
-  # OpenCode 的 packages/cli/script/build.ts 用 ws-named-reexports 插件把上游
-  # `export * from "ws"` 换成具名导出：
-  #   { createWebSocketStream, extension, Receiver, Sender, subprotocol, WebSocket,
-  #     WebSocketServer } from "ws"
-  # Bun 把 "ws" 解析成内建的 ws 实现（不打进 bundle），而内建 ws 只有 bun >= 1.4.4
-  # 才有 extension / subprotocol 这两个导出；用 1.4.2 编出来的 `opencode serve`
-  # 一启动就 `SyntaxError: Export named 'extension' not found in module 'ws'`，
-  # OpenChamber 便没有后端：会话刷新、模型列表全拉不到（Electron 日志里的
-  # "Failed to start OpenCode ... code 1"）。
-  # 2.7.3 起上游 flake 自带的 nixpkgs 也是 bun 1.4.4，这段目前是等价替换（只作
-  # 兜底：上游的 nixpkgs follow 落后时仍能编出可用的 backend）。node_modules 的 FOD
-  # 不动，否则它的 outputHash 对不上。
-  opencodeCli = upstream.packages.${system}.opencode-cli.overrideAttrs (old: {
-    nativeBuildInputs = map (p: if (p.pname or "") == "bun" then pkgs.bun else p) (
-      old.nativeBuildInputs or [ ]
-    );
-  });
+  inherit (upstream.packages.${system}) openchamber;
+  opencodeCli = upstream.packages.${system}.opencode-cli;
 in
 {
-  inherit opencodeCli;
-  openchamber = upstream.packages.${system}.openchamber.override { inherit opencodeCli; };
-  # 2.7.3 起桌面版不再往 resources/opencode-cli 里塞 CLI，只靠 launcher 的 PATH
-  # （gui.nix 的 runtimePath）找 opencode。但 server 启动时会拿 `$SHELL -lic` 的
-  # 环境覆盖并前置 HOME 的 PATH（env-runtime.ts 的 applyLoginShellEnvSnapshot），
-  # 于是 /etc/profiles/per-user/$USER/bin/opencode（本机 1.19.6）被选中，UI 卡在
-  # “需要 OpenCode v2”。探测优先级里 OPENCODE_BINARY 最高，这里显式钉死自建的
-  # 2.x，别再依赖 PATH 顺序（设置页里手动选路径仍会覆盖它）。
+  inherit openchamber;
+  # Linux launcher 只把配套 OpenCode 放进 PATH；登录 shell 可以改变其查找顺序。
+  # 显式指定配套的 CLI；OpenChamber 设置里的手动路径仍优先。
   openchamber-desktop =
     (upstream.packages.${system}.openchamber-desktop.override {
-      inherit opencodeCli;
       electron = pkgs."electron_${electronMajor}";
     }).overrideAttrs
       (old: {

@@ -12,7 +12,6 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ../../modules/programs/obsidian-overlay.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -193,14 +192,7 @@
     neovim
     helix
 
-    # btop
-    (pkgs.btop.overrideAttrs (old: {
-      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
-      postFixup = ''
-        wrapProgram $out/bin/btop \
-          --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib
-      '';
-    }))
+    (btop.override { cudaSupport = true; })
     just
   ];
 
@@ -279,9 +271,11 @@
       experimental-features = nix-command flakes
     '';
     settings = {
+      # 一次只构建一个包，每个包最多使用 8 个编译线程。
+      max-jobs = 1;
+      cores = 8;
       substituters = [
         "https://hyprland.cachix.org"
-        "https://mirrors.bfsu.edu.cn/nix-channels/store"
       ];
       trusted-substituters = [
         "https://hyprland.cachix.org"

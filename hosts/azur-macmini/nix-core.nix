@@ -3,13 +3,6 @@
 {
   # enable flakes globally
   nix.settings = {
-    extra-substituters = [
-      # Query the mirror of USTC first, and then the official cache.
-      "https://mirrors.ustc.edu.cn/nix-channels/store"
-    ];
-    trusted-substituters = [
-      "https://mirrors.ustc.edu.cn/nix-channels/store"
-    ];
     experimental-features = [
       "nix-command"
       "flakes"

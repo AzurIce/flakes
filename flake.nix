@@ -22,6 +22,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
     };
+    lian-li-linux.url = "git+https://github.com/sgtaziz/lian-li-linux";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -31,11 +32,6 @@
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
-    };
-
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-darwin = {
@@ -127,7 +123,7 @@
     # - nixpkgs：OpenCode 依赖的 FOD 哈希是对着它自己 lock 的 nixpkgs 算的，
     #   follow 到我们的 unstable 会 hash mismatch
     # 另外钉 tag：main 上出现过 flake pin 与 electron pin 漂移导致 eval 直接 throw，tag 是配套好的
-    openchamber.url = "github:openchamber/openchamber/v2.7.3";
+    openchamber.url = "github:openchamber/openchamber/v2.8.1";
   };
 
   outputs =
@@ -160,14 +156,6 @@
       );
 
       nixosConfigurations.azurblade = import ./hosts/azurblade (
-        host-inputs
-        // {
-          system = "x86_64-linux";
-          mac = false;
-        }
-      );
-
-      nixosConfigurations.tencent = import ./hosts/tencent (
         host-inputs
         // {
           system = "x86_64-linux";
@@ -232,6 +220,7 @@
               ;
           };
           rea = pkgs.callPackage ./packages/rea.nix { inherit sources; };
+          opencodeCli = inputs.openchamber.packages.${system}.opencode-cli;
           pi = import ./packages/pi.nix {
             inherit lib sources;
             inherit (pkgs)
@@ -252,14 +241,6 @@
                 inherit (pkgs) stdenv autoPatchelfHook gcc;
               };
               photocraft = pkgs.callPackage ./packages/photocraft.nix { inherit sources; };
-              zcode = import ./packages/zcode.nix {
-                inherit lib;
-                inherit (pkgs) appimageTools fetchurl;
-              };
-              kimi-code-desktop = import ./packages/kimi-code-desktop.nix {
-                inherit lib sources;
-                inherit (pkgs) appimageTools;
-              };
               step-code = import ./packages/step-code.nix {
                 inherit lib sources;
                 inherit (pkgs)
@@ -270,19 +251,26 @@
                   ;
               };
               chatgpt = pkgs.callPackage ./packages/chatgpt.nix { inherit sources; };
-              t3code = pkgs.callPackage ./packages/t3code.nix { inherit sources; };
             }
           else
             { }
         )
         // (
           if system == "x86_64-linux" then
-            # OpenChamber（server CLI + 桌面版）；上游 bunDeps 哈希需重烤，见该文件注释
+            # OpenChamber（server CLI + 桌面版）
             import ./packages/openchamber.nix { inherit inputs system; }
           else
             { }
         )
         // pkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          zcode = import ./packages/zcode.nix {
+            inherit lib;
+            inherit (pkgs) appimageTools fetchurl;
+          };
+          kimi-code-desktop = import ./packages/kimi-code-desktop.nix {
+            inherit lib sources;
+            inherit (pkgs) appimageTools;
+          };
           # 官方安装器 + FHS 运行器，见 packages/papertracker.nix
           papertracker = pkgs.callPackage ./packages/papertracker.nix { };
           # 上游只支持 x64 Linux；自带 build.sh，见 packages/raddbg.nix
@@ -309,6 +297,14 @@
         base = {
           path = ./templates/base;
           description = "a basic flake with flake-utils";
+        };
+        rust = {
+          path = ./templates/rust;
+          description = "Rust nightly development shell with WASM support";
+        };
+        jai = {
+          path = ./templates/jai;
+          description = "Jai development shell based on jacket";
         };
       };
     };

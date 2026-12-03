@@ -66,10 +66,11 @@ in
       kicad
 
       (callPackage ../../packages/bambu-studio.nix { })
-      (import inputs.nur-freegoxing { inherit pkgs; }).lceda-pro
+      # (import inputs.nur-freegoxing { inherit pkgs; }).lceda-pro
       mold
       zed-editor
-      obsidian
+      # 1.15.1 官方安装包用 Electron 43；用 45 打开笔记库时，frame 可能为空，读取 origin 会报错。
+      (obsidian.override (lib.optionalAttrs (obsidian.version == "1.15.1") { electron = electron_43; }))
 
       godot_4
       blender
