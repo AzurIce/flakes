@@ -1,0 +1,4 @@
+/.direnv/
+# `jacket` output folder and raw `jaic` debug objects on macOS.
+/target/
+/.build/
