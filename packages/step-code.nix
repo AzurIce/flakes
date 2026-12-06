@@ -10,9 +10,9 @@
 {
   lib,
   stdenv,
-  patchelf,
-  glibc,
-  gcc,
+  patchelf ? null,
+  glibc ? null,
+  gcc ? null,
   sources,
 }:
 
@@ -22,12 +22,15 @@ let
     {
       x86_64-linux = sources.step-code-x86_64-linux.src;
       aarch64-linux = sources.step-code-aarch64-linux.src;
+      aarch64-darwin = sources.step-code-aarch64-darwin.src;
     }
     .${stdenv.hostPlatform.system}
       or (throw "step-code: unsupported system ${stdenv.hostPlatform.system}");
 
-  # tools/fd is a glibc+libgcc dynamic ELF (tools/rg is static, `step` is left
-  # alone — see below).
+  # Linux only: tools/fd is a glibc+libgcc dynamic ELF (tools/rg is static,
+  # `step` is left alone — see below). The darwin build ships Mach-O binaries
+  # that only link /usr/lib, so upstream's install.sh does nothing there and
+  # neither do we.
   runtimeLibs = lib.makeLibraryPath [
     glibc
     gcc.cc.lib
@@ -37,7 +40,9 @@ let
       x86_64-linux = "x86-64.so.2";
       aarch64-linux = "aarch64.so.1";
     }
-    .${stdenv.hostPlatform.system};
+    .${stdenv.hostPlatform.system} or null;
+
+  isLinux = stdenv.hostPlatform.isLinux;
 in
 stdenv.mkDerivation {
   pname = "step-code";
@@ -46,7 +51,7 @@ stdenv.mkDerivation {
   # The tarball wraps everything in a step/ directory.
   sourceRoot = "step";
 
-  nativeBuildInputs = [ patchelf ];
+  nativeBuildInputs = lib.optional isLinux patchelf;
 
   # `step` is a Bun single-file executable: the compiled app is a payload
   # APPENDED after the ELF sections, and any ELF rewrite (autoPatchelf, strip)
@@ -76,12 +81,14 @@ stdenv.mkDerivation {
     EOF
     chmod +x $out/bin/step
 
-    patchelf --set-interpreter "${glibc}/lib/ld-linux-${ldArch}" \
-      --set-rpath "${runtimeLibs}" \
-      "$out/lib/step-code/tools/fd"
-    for node in "$out"/lib/step-code/node_modules/@mariozechner/clipboard/clipboard.*.node; do
-      patchelf --set-rpath "${runtimeLibs}" "$node"
-    done
+    ${lib.optionalString isLinux ''
+      patchelf --set-interpreter "${glibc}/lib/ld-linux-${ldArch}" \
+        --set-rpath "${runtimeLibs}" \
+        "$out/lib/step-code/tools/fd"
+      for node in "$out"/lib/step-code/node_modules/@mariozechner/clipboard/clipboard.*.node; do
+        patchelf --set-rpath "${runtimeLibs}" "$node"
+      done
+    ''}
 
     runHook postInstall
   '';
@@ -103,6 +110,7 @@ stdenv.mkDerivation {
     platforms = [
       "x86_64-linux"
       "aarch64-linux"
+      "aarch64-darwin"
     ];
     mainProgram = "step";
   };

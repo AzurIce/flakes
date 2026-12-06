@@ -23,6 +23,10 @@ let
     MINIMAX_API_KEY = "minimaxKey";
     DEEPSEEK_API_KEY = "deepseekKey";
     OPENCODE_API_KEY = "opencodeGoKey";
+    STEP_API_KEY = "qsklStepKey";
+    QWEN_API_KEY = "qsklQwenKey";
+    # Pi 内置 qwen-token-plan-individual provider 读的是这个名字（见 .pi/agent/models.json 的 baseUrl 覆盖）
+    QWEN_TOKEN_PLAN_INDIVIDUAL_API_KEY = "qsklQwenKey";
     # OPENAI_API_KEY = "pokeKey";
     ANTHROPIC_AUTH_TOKEN = "pokeKey";
     QQ_IMAP = "qqIMAP";
@@ -65,11 +69,9 @@ in
       ripgrep
     ]
     ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.orca
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.zcode
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.kimi-code-desktop
-    ]
-    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.step-code
     ]
     ++ [
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.pi
@@ -78,6 +80,7 @@ in
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.splitrail
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.dsh
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.rea
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.step-code
     ];
 
   home.file = utils.linkDotfiles [

@@ -220,6 +220,16 @@
               ;
           };
           rea = pkgs.callPackage ./packages/rea.nix { inherit sources; };
+          # 官方 tar 包（Linux/darwin），见 packages/step-code.nix
+          step-code = import ./packages/step-code.nix (
+            {
+              inherit lib sources;
+              inherit (pkgs) stdenv;
+            }
+            // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+              inherit (pkgs) patchelf glibc gcc;
+            }
+          );
           opencodeCli = inputs.openchamber.packages.${system}.opencode-cli;
           pi = import ./packages/pi.nix {
             inherit lib sources;
@@ -241,15 +251,6 @@
                 inherit (pkgs) stdenv autoPatchelfHook gcc;
               };
               photocraft = pkgs.callPackage ./packages/photocraft.nix { inherit sources; };
-              step-code = import ./packages/step-code.nix {
-                inherit lib sources;
-                inherit (pkgs)
-                  stdenv
-                  patchelf
-                  glibc
-                  gcc
-                  ;
-              };
               chatgpt = pkgs.callPackage ./packages/chatgpt.nix { inherit sources; };
             }
           else
@@ -263,6 +264,11 @@
             { }
         )
         // pkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          # 上游只发 Electron AppImage，见 packages/orca.nix
+          orca = import ./packages/orca.nix {
+            inherit lib sources;
+            inherit (pkgs) appimageTools;
+          };
           zcode = import ./packages/zcode.nix {
             inherit lib;
             inherit (pkgs) appimageTools fetchurl;

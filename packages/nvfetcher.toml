@@ -123,6 +123,17 @@ src.webpage = "https://static-openapi.stepfun.com/stepcode/latest.json"
 src.regex = '"version":\s*"([^"]+)"'
 fetch.url = "https://static-openapi.stepfun.com/stepcode/$ver/step-$ver-linux-arm64.tar.gz"
 
+[step-code-aarch64-darwin]
+src.webpage = "https://static-openapi.stepfun.com/stepcode/latest.json"
+src.regex = '"version":\s*"([^"]+)"'
+fetch.url = "https://static-openapi.stepfun.com/stepcode/$ver/step-$ver-darwin-arm64.tar.gz"
+
+# Orca（agent IDE）的 Linux AppImage 文件名不带版本号，但资源挂在版本 tag 下。
+[orca-x86_64-linux]
+src.github = "stablyai/orca"
+src.prefix = "v"
+fetch.url = "https://github.com/stablyai/orca/releases/download/v$ver/orca-linux.AppImage"
+
 # Kimi Code Desktop's Linux download URLs are unversioned (always the latest
 # build), so scrape the version from the official changelog page instead; the
 # newest release is the first h2 heading on that page.

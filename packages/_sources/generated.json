@@ -89,6 +89,21 @@
         },
         "version": "1.5.1"
     },
+    "orca-x86_64-linux": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "orca-x86_64-linux",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-IadGa3595wfJx1jFRIYj1cAV/SuH4B6pkQbfrKoEy/k=",
+            "type": "url",
+            "url": "https://github.com/stablyai/orca/releases/download/v1.4.287/orca-linux.AppImage"
+        },
+        "version": "1.4.287"
+    },
     "photocraft-aarch64-linux": {
         "cargoLock": null,
         "date": null,
@@ -269,6 +284,21 @@
         },
         "version": "3.13.1"
     },
+    "step-code-aarch64-darwin": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "step-code-aarch64-darwin",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-plZir/YPqz82vmle6QfAn1qxRRra1LJjGjas0OXzPlE=",
+            "type": "url",
+            "url": "https://static-openapi.stepfun.com/stepcode/0.1.9/step-0.1.9-darwin-arm64.tar.gz"
+        },
+        "version": "0.1.9"
+    },
     "step-code-aarch64-linux": {
         "cargoLock": null,
         "date": null,
@@ -278,11 +308,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-YqIRXiEu9hNCEHmT+S5QsDhl0ylZcWWXOm0sjSLuj/A=",
+            "sha256": "sha256-Aug58TFctCtVemvCc0p930uY6ymwb7BrRa05NGZjG88=",
             "type": "url",
-            "url": "https://static-openapi.stepfun.com/stepcode/0.1.8/step-0.1.8-linux-arm64.tar.gz"
+            "url": "https://static-openapi.stepfun.com/stepcode/0.1.9/step-0.1.9-linux-arm64.tar.gz"
         },
-        "version": "0.1.8"
+        "version": "0.1.9"
     },
     "step-code-x86_64-linux": {
         "cargoLock": null,
@@ -293,10 +323,10 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-AG7ySAqbaHYsY/VoaWrzsAVY5W43ro9plds+bE05eLA=",
+            "sha256": "sha256-/SKt57UWre+xQ2B0l8mCQL5JDuM2DVMrqJSpWiJ1E5E=",
             "type": "url",
-            "url": "https://static-openapi.stepfun.com/stepcode/0.1.8/step-0.1.8-linux-x64.tar.gz"
+            "url": "https://static-openapi.stepfun.com/stepcode/0.1.9/step-0.1.9-linux-x64.tar.gz"
         },
-        "version": "0.1.8"
+        "version": "0.1.9"
     }
 }

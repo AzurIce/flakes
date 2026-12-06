@@ -54,6 +54,14 @@
       sha256 = "sha256-YimVlIaEO/rpMpjCybj+XOG7nKLpM5J9oDBKfcPZMSo=";
     };
   };
+  orca-x86_64-linux = {
+    pname = "orca-x86_64-linux";
+    version = "1.4.287";
+    src = fetchurl {
+      url = "https://github.com/stablyai/orca/releases/download/v1.4.287/orca-linux.AppImage";
+      sha256 = "sha256-IadGa3595wfJx1jFRIYj1cAV/SuH4B6pkQbfrKoEy/k=";
+    };
+  };
   photocraft-aarch64-linux = {
     pname = "photocraft-aarch64-linux";
     version = "0.23.1";
@@ -150,20 +158,28 @@
       sha256 = "sha256-aM21yfDvvv++E6ixYKMxOQCUq7L7dg9pTE2uLMIxsRs=";
     };
   };
+  step-code-aarch64-darwin = {
+    pname = "step-code-aarch64-darwin";
+    version = "0.1.9";
+    src = fetchurl {
+      url = "https://static-openapi.stepfun.com/stepcode/0.1.9/step-0.1.9-darwin-arm64.tar.gz";
+      sha256 = "sha256-plZir/YPqz82vmle6QfAn1qxRRra1LJjGjas0OXzPlE=";
+    };
+  };
   step-code-aarch64-linux = {
     pname = "step-code-aarch64-linux";
-    version = "0.1.8";
+    version = "0.1.9";
     src = fetchurl {
-      url = "https://static-openapi.stepfun.com/stepcode/0.1.8/step-0.1.8-linux-arm64.tar.gz";
-      sha256 = "sha256-YqIRXiEu9hNCEHmT+S5QsDhl0ylZcWWXOm0sjSLuj/A=";
+      url = "https://static-openapi.stepfun.com/stepcode/0.1.9/step-0.1.9-linux-arm64.tar.gz";
+      sha256 = "sha256-Aug58TFctCtVemvCc0p930uY6ymwb7BrRa05NGZjG88=";
     };
   };
   step-code-x86_64-linux = {
     pname = "step-code-x86_64-linux";
-    version = "0.1.8";
+    version = "0.1.9";
     src = fetchurl {
-      url = "https://static-openapi.stepfun.com/stepcode/0.1.8/step-0.1.8-linux-x64.tar.gz";
-      sha256 = "sha256-AG7ySAqbaHYsY/VoaWrzsAVY5W43ro9plds+bE05eLA=";
+      url = "https://static-openapi.stepfun.com/stepcode/0.1.9/step-0.1.9-linux-x64.tar.gz";
+      sha256 = "sha256-/SKt57UWre+xQ2B0l8mCQL5JDuM2DVMrqJSpWiJ1E5E=";
     };
   };
 }
