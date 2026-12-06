@@ -66,6 +66,15 @@
   #   # serviceConfig.KeepAlive = true;
   # };
 
+  # Node 24 的 fetch 默认不读 http(s)_proxy；OpenChamber 由 launchd 启动，
+  # environment.variables 只进 shell，传不进去，所以在登录时设置 launchd 用户环境。
+  launchd.user.agents.node-use-env-proxy = {
+    serviceConfig = {
+      ProgramArguments = [ "/bin/launchctl" "setenv" "NODE_USE_ENV_PROXY" "1" ];
+      RunAtLoad = true;
+    };
+  };
+
   # services.postgresql = {
   #   enable = true;
   #   ensureDatabases = [ "mydatabase" ];
