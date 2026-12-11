@@ -20,7 +20,7 @@ let
     GMI_CLOUD_API_KEY = "gmiCloudKey";
     ZAI_CODING_CN_API_KEY = "zhipuKey";
     ZHIPUAI_API_KEY = "zhipuKey";
-    MINIMAX_API_KEY = "minimaxKey";
+    MINIMAX_CN_API_KEY = "minimaxPlanKey";
     DEEPSEEK_API_KEY = "deepseekKey";
     OPENCODE_API_KEY = "opencodeGoKey";
     STEP_API_KEY = "qsklStepKey";

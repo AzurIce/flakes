@@ -152,6 +152,7 @@ stdenv.mkDerivation {
     # to itself; replace it with a proper wrapper. git and xdg-utils are
     # runtime deps (Codex drives git; links open via xdg-open).
     makeWrapper $out/lib/chatgpt/ChatGPT $out/bin/chatgpt \
+      --add-flags "--ozone-platform=wayland" \
       --prefix PATH : ${
         lib.makeBinPath [
           git

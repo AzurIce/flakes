@@ -104,6 +104,11 @@
       inputs.flake-parts.follows = "flake-parts";
     };
 
+    linuxqq-wayland-fix = {
+      url = "github:SHORiN-KiWATA/linuxqq-wayland-fix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # notist = {
     #   url = "github:AzurIce/notist";
     #   inputs.nixpkgs.follows = "nixpkgs";

@@ -9,6 +9,29 @@ let
     name = "hf-cli";
     paths = [ (pkgs.python3.withPackages (ps: [ ps."huggingface-hub" ])) ];
   };
+  # QQ 在 Hyprland + fcitx5 下需要显式补齐输入法环境；Wayland 剪贴板由
+  # linuxqq-wayland-fix 在运行时注入修复，不改变 QQ 的 Wayland 后端。
+  qq-imefix = pkgs.symlinkJoin {
+    name = "qq-imefix";
+    paths = [ pkgs.qq ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      rm $out/bin/qq
+      makeWrapper ${pkgs.qq}/bin/qq $out/bin/qq \
+        --set GTK_IM_MODULE fcitx \
+        --set QT_IM_MODULE fcitx \
+        --set SDL_IM_MODULE fcitx \
+        --set XMODIFIERS "@im=fcitx" \
+        --set NIXOS_OZONE_WL "" \
+        --add-flags "--ozone-platform=wayland" \
+        --add-flags "--enable-features=WaylandWindowDecorations" \
+        --add-flags "--enable-wayland-ime=true" \
+        --add-flags "--wayland-text-input-version=1"
+      # 只保留 linuxqq-wayland-fix 提供的「QQ（Wayland修复版）」菜单项，
+      # 避免误启动未修复的原生 QQ。
+      rm -f $out/share/applications/qq.desktop
+    '';
+  };
 in
 
 {
@@ -23,6 +46,7 @@ in
     ../../home/programs/fcitx5.nix
     ../../home/programs/herdr.nix
     ../../home/programs/webapp.nix
+    inputs.linuxqq-wayland-fix.homeModules.default
     # ../../home/programs/nvim.nix
 
     ../../modules/programs/typora/home.nix
@@ -36,30 +60,7 @@ in
     homeDirectory = "/home/${user}";
     stateVersion = "24.11";
     packages = with pkgs; [
-      # QQ 在 Hyprland + fcitx5 下 --wayland-text-input-version=3 注册不上输入法；
-      # drun 从 systemd 会话启动时还可能缺少 GTK_IM_MODULE，统一在包装器中补齐。
-      (symlinkJoin {
-        name = "qq-imefix";
-        paths = [ qq ];
-        nativeBuildInputs = [ makeWrapper ];
-        postBuild = ''
-          rm $out/bin/qq
-          makeWrapper ${qq}/bin/qq $out/bin/qq \
-            --set GTK_IM_MODULE fcitx \
-            --set QT_IM_MODULE fcitx \
-            --set SDL_IM_MODULE fcitx \
-            --set XMODIFIERS "@im=fcitx" \
-            --set NIXOS_OZONE_WL "" \
-            --add-flags "--ozone-platform=wayland" \
-            --add-flags "--enable-features=WaylandWindowDecorations" \
-            --add-flags "--enable-wayland-ime=true" \
-            --add-flags "--wayland-text-input-version=1"
-          rm -f $out/share/applications/qq.desktop
-          substitute ${qq}/share/applications/qq.desktop \
-            $out/share/applications/qq.desktop \
-            --replace-fail "Exec=qq" "Exec=$out/bin/qq"
-        '';
-      })
+      qq-imefix
       wechat
       wemeet
       wpsoffice-cn
@@ -69,8 +70,8 @@ in
       # (import inputs.nur-freegoxing { inherit pkgs; }).lceda-pro
       mold
       zed-editor
-      # 1.15.1 官方安装包用 Electron 43；用 45 打开笔记库时，frame 可能为空，读取 origin 会报错。
-      (obsidian.override (lib.optionalAttrs (obsidian.version == "1.15.1") { electron = electron_43; }))
+      # Obsidian 1.15.1 在 nixpkgs 中已固定使用 Electron 43。
+      obsidian
 
       godot_4
       blender
@@ -111,6 +112,11 @@ in
   };
 
   programs = {
+    linuxqq-wayland-fix = {
+      enable = true;
+      qq = qq-imefix;
+    };
+
     direnv = {
       enable = true;
       enableBashIntegration = true; # see note on other shells below
