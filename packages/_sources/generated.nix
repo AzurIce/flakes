@@ -8,18 +8,18 @@
 {
   chatgpt-aarch64-linux = {
     pname = "chatgpt-aarch64-linux";
-    version = "26.1201.41126";
+    version = "26.1209.32027";
     src = fetchurl {
-      url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1201.41126_arm64.deb";
-      sha256 = "sha256-17tYELT3nFC5y2rx54QatrIC6oWT+A8C4QPWioZgTFs=";
+      url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.32027_arm64.deb";
+      sha256 = "sha256-IwLN6BFPzPVkx0gH7i+57fP3I/6VQB8u6KcXjBeYmBs=";
     };
   };
   chatgpt-x86_64-linux = {
     pname = "chatgpt-x86_64-linux";
-    version = "26.1201.41126";
+    version = "26.1209.32027";
     src = fetchurl {
-      url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1201.41126_amd64.deb";
-      sha256 = "sha256-02rnMWlplgWDMsKwOWHBnnUuXDMBXUJbgGjCX4dpWqY=";
+      url = "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.32027_amd64.deb";
+      sha256 = "sha256-g11ucJ+moXHLZvdMSyBMCAUFOdydc5Y/MM2eHLT3U2E=";
     };
   };
   clipvault-aarch64-linux = {
@@ -48,66 +48,66 @@
   };
   kimi-code-desktop-x86_64-linux = {
     pname = "kimi-code-desktop-x86_64-linux";
-    version = "1.6.0";
+    version = "1.7.0";
     src = fetchurl {
       url = "https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage";
-      sha256 = "sha256-YimVlIaEO/rpMpjCybj+XOG7nKLpM5J9oDBKfcPZMSo=";
+      sha256 = "sha256-zh4eqiSX7LaeNwKO1mDyWvtOEtjpQGqttldA8+Ie32g=";
     };
   };
   orca-x86_64-linux = {
     pname = "orca-x86_64-linux";
-    version = "1.4.300";
+    version = "1.4.306";
     src = fetchurl {
-      url = "https://github.com/stablyai/orca/releases/download/v1.4.300/orca-linux.AppImage";
-      sha256 = "sha256-pyO+g0qKpjgU0rseFFJveD3D4My7JuRp1u4DHkqGfvE=";
+      url = "https://github.com/stablyai/orca/releases/download/v1.4.306/orca-linux.AppImage";
+      sha256 = "sha256-Uh2W/HTcJ0Zn2JxIKc8+YNfMP8yK2SvJnFqR5zypZmE=";
     };
   };
   photocraft-aarch64-linux = {
     pname = "photocraft-aarch64-linux";
-    version = "0.24.2";
+    version = "0.24.6";
     src = fetchurl {
-      url = "https://github.com/storytold/photocraft/releases/download/v0.24.2/photocraft-0.24.2-linux-aarch64.tar.gz";
-      sha256 = "sha256-7w22nHUq0khfOaz64YGo68cxV0KGd2TkzFS6w0/xG3c=";
+      url = "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-aarch64.tar.gz";
+      sha256 = "sha256-MpCZze4gqLt5ONgOgM8dGcC3C+G6NZ1lOq61mLrUTn8=";
     };
   };
   photocraft-x86_64-linux = {
     pname = "photocraft-x86_64-linux";
-    version = "0.24.2";
+    version = "0.24.6";
     src = fetchurl {
-      url = "https://github.com/storytold/photocraft/releases/download/v0.24.2/photocraft-0.24.2-linux-x86_64.tar.gz";
-      sha256 = "sha256-7E3Q1Rq76Jkhzupa935tFPF5nsusCB3zDQ60NnChJ2s=";
+      url = "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.tar.gz";
+      sha256 = "sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk=";
     };
   };
   pi-aarch64-darwin = {
     pname = "pi-aarch64-darwin";
-    version = "1.8.0";
+    version = "1.10.0";
     src = fetchurl {
-      url = "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-darwin-arm64.tar.gz";
-      sha256 = "sha256-1eNPR+6lbsCq1u8aO+u3JW3DM5LK5bZC9Ro1qEQ2BMQ=";
+      url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-arm64.tar.gz";
+      sha256 = "sha256-9ismfD9aR7XPLFYPiDtZn1ML4XKeWjO030dp6bMrH48=";
     };
   };
   pi-aarch64-linux = {
     pname = "pi-aarch64-linux";
-    version = "1.8.0";
+    version = "1.10.0";
     src = fetchurl {
-      url = "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-linux-arm64.tar.gz";
-      sha256 = "sha256-Ao8mzC0CUJG5lBk2YNXcCK1QpxtOwUkoZhrjyatuL54=";
+      url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-arm64.tar.gz";
+      sha256 = "sha256-ikgbOhZ/hEKBPiJjsfYCWplICsObHQL4QbRieosqqro=";
     };
   };
   pi-x86_64-darwin = {
     pname = "pi-x86_64-darwin";
-    version = "1.8.0";
+    version = "1.10.0";
     src = fetchurl {
-      url = "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-darwin-x64.tar.gz";
-      sha256 = "sha256-VPO/q8rCAsB4eqgOWUh5jk01r+7Y5JLauOEeHK0h7Ms=";
+      url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-x64.tar.gz";
+      sha256 = "sha256-7wAhK7Y0f4HJwKsf3k0HupWP+yYHjgfmxiAqsZB/5OY=";
     };
   };
   pi-x86_64-linux = {
     pname = "pi-x86_64-linux";
-    version = "1.8.0";
+    version = "1.10.0";
     src = fetchurl {
-      url = "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-linux-x64.tar.gz";
-      sha256 = "sha256-rLlD4z5x/m9Nt4b4aXJNP0P6INzKxda2t+DXRhgxovA=";
+      url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-x64.tar.gz";
+      sha256 = "sha256-nTq2PIj5l0t0UmsgZZL1Cy725YWKUBbRdKAjSyimvYI=";
     };
   };
   raddbg = {
@@ -120,10 +120,10 @@
   };
   rea = {
     pname = "rea";
-    version = "7.0.0";
+    version = "7.1.0";
     src = fetchurl {
-      url = "https://registry.npmjs.org/rea-agents/-/rea-agents-7.0.0.tgz";
-      sha256 = "sha256-pBYmHbMRbFwrjGaWVi0SR3r9dtwP8z+3WlpGKENV1eo=";
+      url = "https://registry.npmjs.org/rea-agents/-/rea-agents-7.1.0.tgz";
+      sha256 = "sha256-pd8XwAf9aoUHKjaMm5RPV2mRhZCc3u5pDQuidMvr9Dk=";
     };
   };
   splitrail-aarch64-darwin = {
@@ -160,26 +160,26 @@
   };
   step-code-aarch64-darwin = {
     pname = "step-code-aarch64-darwin";
-    version = "0.1.9";
+    version = "0.2.0";
     src = fetchurl {
-      url = "https://static-openapi.stepfun.com/stepcode/0.1.9/step-0.1.9-darwin-arm64.tar.gz";
-      sha256 = "sha256-plZir/YPqz82vmle6QfAn1qxRRra1LJjGjas0OXzPlE=";
+      url = "https://static-openapi.stepfun.com/stepcode/0.2.0/step-0.2.0-darwin-arm64.tar.gz";
+      sha256 = "sha256-PZVDXTi6egZR3f3TFlAlmSQw/NjMSt0HylN+JHLUcOk=";
     };
   };
   step-code-aarch64-linux = {
     pname = "step-code-aarch64-linux";
-    version = "0.1.9";
+    version = "0.2.0";
     src = fetchurl {
-      url = "https://static-openapi.stepfun.com/stepcode/0.1.9/step-0.1.9-linux-arm64.tar.gz";
-      sha256 = "sha256-Aug58TFctCtVemvCc0p930uY6ymwb7BrRa05NGZjG88=";
+      url = "https://static-openapi.stepfun.com/stepcode/0.2.0/step-0.2.0-linux-arm64.tar.gz";
+      sha256 = "sha256-9CEcfPO+8x994kr24Z5K3N9Rukh2MUKWTRtwQiTPYdE=";
     };
   };
   step-code-x86_64-linux = {
     pname = "step-code-x86_64-linux";
-    version = "0.1.9";
+    version = "0.2.0";
     src = fetchurl {
-      url = "https://static-openapi.stepfun.com/stepcode/0.1.9/step-0.1.9-linux-x64.tar.gz";
-      sha256 = "sha256-/SKt57UWre+xQ2B0l8mCQL5JDuM2DVMrqJSpWiJ1E5E=";
+      url = "https://static-openapi.stepfun.com/stepcode/0.2.0/step-0.2.0-linux-x64.tar.gz";
+      sha256 = "sha256-Zz8EwqgiwSex/kmhhgvi9kdL7vFvkzn2IVF5B7dfmC4=";
     };
   };
 }

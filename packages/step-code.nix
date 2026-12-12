@@ -97,9 +97,20 @@ stdenv.mkDerivation {
   # interpreter is the host's /lib64/ld-linux, absent there), so instead of
   # running it, assert the Bun SEA trailer — the first casualty of any ELF
   # rewrite — is still intact at the end of the file.
-  installCheckPhase = ''
-    tail -c 64 "$out/lib/step-code/step" | grep -q "Bun! ----"
-  '';
+  # On darwin the payload lives in a `__BUN,__bun` Mach-O section instead of
+  # being appended to the file, so the trailer isn't at EOF there; look for the
+  # segment/section names plus the payload header anywhere in the binary.
+  installCheckPhase =
+    if isLinux then
+      ''
+        tail -c 64 "$out/lib/step-code/step" | grep -q "Bun! ----"
+      ''
+    else
+      ''
+        for marker in __BUN __bun "---- Bun! ----"; do
+          grep -aq -- "$marker" "$out/lib/step-code/step"
+        done
+      '';
 
   doInstallCheck = true;
 
