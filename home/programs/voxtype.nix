@@ -4,12 +4,11 @@ let
   system = pkgs.stdenv.hostPlatform.system;
   voxtypePkgs = inputs.voxtype.packages.${system};
 
-  # Chatterfly 风格的本地小模型听写润色器（通过本机 Ollama /api/chat）：
-  # - 默认使用 qwen3:4b + think=false：中英混排术语保持、句中自我纠正（如「明天不对后天」）
-  #   和“绝不把听写当提问回答”的指令遵循显著优于 qwen2.5:3b，且关闭思考模式后在 4070 Ti SUPER
-  #   Vulkan 上延迟仅百毫秒级；若通过 VOXTYPE_POLISH_MODEL 切换为 qwen2.5:3b 等非思考模型，
-  #   遇到 HTTP 400 "does not support thinking" 时会自动去掉 think 字段重试。
-  # - 任何异常（Ollama 未启、模型未拉、超时、响应为空/异常膨胀）均静默回退到原始 ASR 文本，
+  # Chatterfly 风格的局域网小模型听写润色器（调用 Mac mini 原生 MLX OpenAI 兼容服务 /v1/chat/completions）：
+  # - 默认优先直连局域网 Mac mini（192.168.2.11:18201），连接失败时快速回退至 Tailnet（100.119.68.25:18201）；
+  #   也可通过 VOXTYPE_POLISH_URL 指定自定义端点、VOXTYPE_POLISH_MODEL 覆盖模型。
+  # - 默认使用 mlx-community/Qwen3-4B-Instruct-2507-4bit，无条件绕过系统 HTTP/SOCKS 代理直连。
+  # - 任何异常（网络不可达、HTTP 错误、超时、响应为空/异常膨胀）均静默回退到原始 ASR 文本，
   #   保证语音输入永不中断。
   voxtypePolish =
     pkgs.writers.writePython3Bin "voxtype-polish"
@@ -17,18 +16,22 @@ let
         flakeIgnore = [ "E501" ];
       }
       ''
+        import http.client
         import json
         import os
         import re
         import sys
+        import time
         import urllib.error
-        import urllib.parse
         import urllib.request
 
-        DEFAULT_MODEL = "qwen3:4b"
-        DEFAULT_URL = "http://127.0.0.1:11434/api/chat"
-        DEFAULT_TIMEOUT = 6.0
-        DEFAULT_KEEP_ALIVE = "5m"
+        DEFAULT_MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+        DEFAULT_URLS = (
+            "http://192.168.2.11:18201/v1/chat/completions",
+            "http://100.119.68.25:18201/v1/chat/completions",
+        )
+        DEFAULT_TIMEOUT = 8.0
+        DEFAULT_CONNECT_TIMEOUT = 1.5
 
         SYSTEM_PROMPT = (
             "你是语音听写文本润色器，只负责把 <transcript> 标签内的原始语音转写整理成干净、自然的书面表达。\n"
@@ -49,26 +52,72 @@ let
         )
 
 
-        def parse_timeout() -> float:
-            raw_val = os.environ.get("VOXTYPE_POLISH_TIMEOUT", "").strip()
+        class _SplitTimeoutHTTPConnection(http.client.HTTPConnection):
+            def __init__(self, host, port=None, timeout=None, *, connect_timeout=None, **kwargs):
+                super().__init__(host, port=port, timeout=timeout, **kwargs)
+                self._connect_timeout = connect_timeout
+
+            def connect(self):
+                if self._connect_timeout is not None:
+                    read_timeout = self.timeout
+                    self.timeout = (
+                        min(self._connect_timeout, read_timeout)
+                        if read_timeout is not None
+                        else self._connect_timeout
+                    )
+                    try:
+                        super().connect()
+                    finally:
+                        self.timeout = read_timeout
+                    if self.sock is not None:
+                        self.sock.settimeout(self.timeout)
+                else:
+                    super().connect()
+
+
+        class _SplitTimeoutHTTPHandler(urllib.request.HTTPHandler):
+            def __init__(self, connect_timeout: float | None = None):
+                super().__init__()
+                self._connect_timeout = connect_timeout
+
+            def http_open(self, req):
+                def _conn_factory(host, **kwargs):
+                    return _SplitTimeoutHTTPConnection(
+                        host,
+                        connect_timeout=self._connect_timeout,
+                        **kwargs,
+                    )
+
+                return self.do_open(_conn_factory, req)
+
+
+        def parse_float_env(name: str, default: float) -> float:
+            raw_val = os.environ.get(name, "").strip()
             if not raw_val:
-                return DEFAULT_TIMEOUT
+                return default
             try:
                 val = float(raw_val)
-                return val if val > 0 else DEFAULT_TIMEOUT
+                return val if val > 0 else default
             except ValueError:
-                return DEFAULT_TIMEOUT
+                return default
 
 
-        def build_opener(url: str) -> urllib.request.OpenerDirector:
-            host = (urllib.parse.urlparse(url).hostname or "").lower()
-            if host in ("127.0.0.1", "localhost", "::1"):
-                # 本地回环直连，避免系统 http_proxy 拦截 127.0.0.1:11434
-                return urllib.request.build_opener(urllib.request.ProxyHandler({}))
-            return urllib.request.build_opener()
+        def resolve_urls() -> tuple[str, ...]:
+            custom_url = os.environ.get("VOXTYPE_POLISH_URL", "").strip()
+            if custom_url:
+                return (custom_url,)
+            return DEFAULT_URLS
 
 
-        def call_ollama(
+        def build_opener(connect_timeout: float | None = None) -> urllib.request.OpenerDirector:
+            # 无条件绕过系统 HTTP/SOCKS 代理，避免局域网与 Tailnet 请求被本机代理拦截
+            return urllib.request.build_opener(
+                urllib.request.ProxyHandler({}),
+                _SplitTimeoutHTTPHandler(connect_timeout),
+            )
+
+
+        def call_openai(
             opener: urllib.request.OpenerDirector,
             url: str,
             payload: dict,
@@ -86,7 +135,15 @@ let
 
 
         def extract_cleaned(data: dict, stripped_raw: str) -> str | None:
-            message = data.get("message")
+            if not isinstance(data, dict):
+                return None
+            choices = data.get("choices")
+            if not isinstance(choices, list) or not choices:
+                return None
+            first = choices[0]
+            if not isinstance(first, dict):
+                return None
+            message = first.get("message")
             if not isinstance(message, dict):
                 return None
             content = message.get("content")
@@ -124,46 +181,48 @@ let
 
             stripped_raw = raw.strip()
             model = os.environ.get("VOXTYPE_POLISH_MODEL", "").strip() or DEFAULT_MODEL
-            url = os.environ.get("VOXTYPE_POLISH_URL", "").strip() or DEFAULT_URL
-            keep_alive = os.environ.get("VOXTYPE_POLISH_KEEP_ALIVE", "").strip() or DEFAULT_KEEP_ALIVE
-            timeout = parse_timeout()
+            urls = resolve_urls()
+            total_timeout = parse_float_env("VOXTYPE_POLISH_TIMEOUT", DEFAULT_TIMEOUT)
+            connect_timeout = parse_float_env("VOXTYPE_POLISH_CONNECT_TIMEOUT", DEFAULT_CONNECT_TIMEOUT)
 
             payload = {
                 "model": model,
-                "stream": False,
-                "think": False,
-                "keep_alive": keep_alive,
-                "options": {
-                    "temperature": 0.1,
-                    "num_predict": max(64, len(stripped_raw) * 3),
-                },
                 "messages": [
                     {"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": f"<transcript>\n{stripped_raw}\n</transcript>"},
                 ],
+                "temperature": 0.1,
+                "stream": False,
+                "max_tokens": max(256, min(2048, len(stripped_raw) * 2)),
             }
 
-            opener = build_opener(url)
-            try:
-                data = call_ollama(opener, url, payload, timeout)
-            except urllib.error.HTTPError as err:
-                err_body = ""
+            deadline = time.monotonic() + total_timeout
+            data = None
+            last_err: Exception | None = None
+            for idx, url in enumerate(urls):
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    last_err = TimeoutError("polish timeout budget exhausted")
+                    break
+                is_last = idx == len(urls) - 1
+                attempt_connect_timeout = None if is_last else min(connect_timeout, remaining)
+                opener = build_opener(attempt_connect_timeout)
                 try:
-                    err_body = err.read().decode("utf-8", errors="ignore")
-                except Exception:
-                    pass
-                if err.code == 400 and "does not support thinking" in err_body.lower():
-                    payload.pop("think", None)
-                    try:
-                        data = call_ollama(opener, url, payload, timeout)
-                    except Exception as retry_err:
-                        print(f"voxtype-polish: fallback ({retry_err})", file=sys.stderr)
-                        return raw
-                else:
+                    data = call_openai(opener, url, payload, remaining)
+                    break
+                except urllib.error.HTTPError as err:
                     print(f"voxtype-polish: fallback (HTTP {err.code})", file=sys.stderr)
                     return raw
-            except Exception as err:
-                print(f"voxtype-polish: fallback ({err})", file=sys.stderr)
+                except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as err:
+                    last_err = err
+                    if not is_last:
+                        continue
+                except Exception as err:
+                    last_err = err
+                    break
+
+            if data is None:
+                print(f"voxtype-polish: fallback ({last_err})", file=sys.stderr)
                 return raw
 
             cleaned = extract_cleaned(data, stripped_raw)
@@ -228,11 +287,10 @@ in
           "eitype"
           "ydotool"
         ];
-        # Chatterfly 风格本地小模型后处理润色（经由本机 Ollama Vulkan + qwen3:4b）
-        # 切换系统后拉取模型：ollama pull qwen3:4b
+        # Chatterfly 风格听写后处理润色（经由 Mac mini 原生 MLX OpenAI 兼容服务）
         post_process = {
           command = "${voxtypePolish}/bin/voxtype-polish";
-          timeout_ms = 9000;
+          timeout_ms = 10000;
           trim = true;
           fallback_on_empty = true;
         };
