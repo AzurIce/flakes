@@ -119,6 +119,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # 本地离线语音转文字（Wayland/Hyprland + ONNX/SenseVoice），配置见 home/programs/voxtype.nix
+    # 注意：不要 follow nixpkgs——新版 nixpkgs 的 cargo hook 强制 RUSTONIG_SYSTEM_LIBONIG=1，
+    # 而上游 flake.nix 未把 oniguruma 放入 buildInputs，follow 会导致 onig_sys 编译失败
+    voxtype = {
+      url = "github:peteonrails/voxtype";
+      inputs.flake-utils.follows = "flake-utils";
+    };
+
     # 本地 ComfyUI（跑 MiniMax H3），模块用法见 modules/comfyui.nix
     comfyui-nix.url = "github:utensils/comfyui-nix";
 

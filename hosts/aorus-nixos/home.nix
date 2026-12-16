@@ -44,6 +44,7 @@ in
     ../../home/programs/kitty.nix
     ../../home/programs/yazi.nix
     ../../home/programs/fcitx5.nix
+    ../../home/programs/voxtype.nix
     ../../home/programs/herdr.nix
     ../../home/programs/webapp.nix
     inputs.linuxqq-wayland-fix.homeModules.default
