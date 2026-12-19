@@ -141,3 +141,23 @@ fetch.url = "https://github.com/stablyai/orca/releases/download/v$ver/orca-linux
 src.webpage = "https://www.kimi.com/code/docs/en/kimi-code-desktop/changelog.html"
 src.regex = 'tabindex="-1">(\d+\.\d+\.\d+) \('
 fetch.url = "https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage"
+
+# agy: $ver includes the build ID from Google's release manifest.
+[antigravity-cli-x86_64-linux]
+src.cmd = "./packages/antigravity-cli-version.sh linux-x64"
+fetch.url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/$ver/linux-x64/cli_linux_x64.tar.gz"
+
+[antigravity-cli-aarch64-linux]
+src.cmd = "./packages/antigravity-cli-version.sh linux-arm"
+fetch.url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/$ver/linux-arm/cli_linux_arm64.tar.gz"
+
+[antigravity-cli-aarch64-darwin]
+src.cmd = "./packages/antigravity-cli-version.sh darwin-arm"
+fetch.url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/$ver/darwin-arm/cli_mac_arm64.tar.gz"
+
+# The installer manifest publishes a digest, not a release number. Include it
+# in the URL so nvfetcher refetches the mutable installer when the digest changes.
+[papertracker-setup-x86_64-linux]
+src.webpage = "https://download-global.papertracker.top/papertracker/setup/linux/x64/current.json"
+src.regex = '"sha256":\s*"([0-9a-f]{64})"'
+fetch.url = "https://download-global.papertracker.top/papertracker/setup/linux/x64/PaperTrackerSetup?sha256=$ver"

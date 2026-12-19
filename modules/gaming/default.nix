@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, self, ... }:
 
 let
   alvrSource = pkgs.fetchFromGitHub {
@@ -120,16 +120,7 @@ in
 
     # Paper_Tracker 面捕/眼追：官方安装器 + FHS 运行器（packages/papertracker.nix）。
     # 首次运行 `papertracker-install` 完成安装，之后用 `papertracker` 或桌面项启动。
-    (import ../../packages/papertracker.nix {
-      inherit (pkgs)
-        buildFHSEnv
-        fetchurl
-        runCommandLocal
-        symlinkJoin
-        writeShellScript
-        makeDesktopItem
-        ;
-    })
+    self.packages.${pkgs.stdenv.hostPlatform.system}.papertracker
   ];
 
   # ntsync：内核 6.14+ 的同步原语，wine 10+ 原生支持（帧 pacing 比 esync/fsync 稳）

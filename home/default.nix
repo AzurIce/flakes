@@ -47,6 +47,10 @@
         hostname = "192.168.2.55";
         user = "xiaob";
       };
+      tencent = {
+        hostname = "82.156.196.54";
+        user = "azurice";
+      };
     };
   };
 

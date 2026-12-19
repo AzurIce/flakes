@@ -1,3 +1,4 @@
+.tmp-nix-cache
 .direnv
 result-bin
 result

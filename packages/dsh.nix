@@ -2,7 +2,7 @@
 # https://github.com/deepseek-ai/deepseek-harness
 #
 # Adapted from https://github.com/chinrw/deepseek-harness-nix (MIT), which
-# tracks the nixpkgs PR NixOS/nixpkgs#552467. Tracks the npm `latest` dist-tag
+# tracks the nixpkgs PR NixOS/nixpkgs#552467. Tracks the npm `next` dist-tag
 # of @deepseek-ai/dsh; update with `just update` (version + src) and
 # `just update-dsh` (vendored lockfile + npmDepsHash).
 
@@ -18,7 +18,7 @@
 
 let
   inherit (sources.dsh) version src;
-  npmDepsHash = "sha256-0OP9fH0jyZhKx3GVljEEOuGBXv3NCRPFDOAGjTGGbeQ=";
+  npmDepsHash = "sha256-56UBdm+D/fggJk3Dg2SNDOl5tGC1OQ0zpqoL1hYpkKU=";
 in
 (buildNpmPackage.override { nodejs = nodejs_24; }) {
   pname = "deepseek-harness";

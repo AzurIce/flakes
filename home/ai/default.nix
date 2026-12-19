@@ -60,7 +60,6 @@ in
     [
       # vibe coding
       # gemini-cli
-      antigravity-cli
       antigravity-hub # Antigravity 桌面 app（非 IDE）
       claude-code
       codex
@@ -70,17 +69,18 @@ in
     ]
     ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.orca
-      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.zcode
-      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.kimi-code-desktop
+      # inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.zcode
+      # inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.kimi-code-desktop
     ]
     ++ [
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.pi
       inputs.cc-statusline.packages.${pkgs.stdenv.hostPlatform.system}.default
-      inputs.kimi-code.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # inputs.kimi-code.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.splitrail
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.dsh
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.rea
-      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.step-code
+      # inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.step-code
     ];
 
   home.file = utils.linkDotfiles [
@@ -100,18 +100,18 @@ in
     # desktopUiPassword / desktopLocalClientToken，还有 chats/、sqlite、语音模型。
     "openchamber"
   ];
-  xdg.desktopEntries = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-    zcode = {
-      name = "ZCode";
-      comment = "ZCode Desktop App";
-      exec = "${inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.zcode}/bin/zcode --no-sandbox %U";
-      icon = "zcode";
-      terminal = false;
-      categories = [ "Development" ];
-      mimeType = [ "x-scheme-handler/zcode" ];
-      settings.StartupWMClass = "ZCode";
-    };
-  };
+  # xdg.desktopEntries = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+  #   zcode = {
+  #     name = "ZCode";
+  #     comment = "ZCode Desktop App";
+  #     exec = "${inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.zcode}/bin/zcode --no-sandbox %U";
+  #     icon = "zcode";
+  #     terminal = false;
+  #     categories = [ "Development" ];
+  #     mimeType = [ "x-scheme-handler/zcode" ];
+  #     settings.StartupWMClass = "ZCode";
+  #   };
+  # };
 
   sops.secrets = lib.genAttrs (lib.unique (lib.attrValues keys ++ extraSecrets)) (_: { });
 

@@ -9,6 +9,7 @@
 #   papertracker-install   首次安装 / 修复（与 Windows 相同的安装向导）
 #   papertracker           启动已安装的客户端
 {
+  sources,
   buildFHSEnv,
   fetchurl,
   runCommandLocal,
@@ -18,13 +19,18 @@
 }:
 
 let
-  # 安装器自身版本（par tracker/setup/linux/x64/current.json），改动时同步。
-  setupVersion = "0.5.5";
-
-  setupSrc = fetchurl {
-    url = "https://download-global.papertracker.top/papertracker/setup/linux/x64/PaperTrackerSetup";
-    hash = "sha256-wGeEolK1Yz8kA8n8zm+o5dH2oy9fLUl/NqJiYYU10so=";
-  };
+  # current.json 只提供 SHA-256，用摘要标识安装器，并校验下载内容与清单一致。
+  release = sources.papertracker-setup-x86_64-linux;
+  setupVersion = builtins.substring 0 12 release.version;
+  setupSrc =
+    assert
+      release.src.outputHash == builtins.convertHash {
+        hash = release.version;
+        hashAlgo = "sha256";
+        toHashFormat = "sri";
+      }
+      || throw "PaperTrackerSetup 与官方 current.json 不一致，请运行 just update-refetch";
+    release.src;
 
   setup = runCommandLocal "papertracker-setup-${setupVersion}" { } ''
     install -Dm755 ${setupSrc} $out/bin/PaperTrackerSetup

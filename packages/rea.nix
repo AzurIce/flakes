@@ -14,7 +14,7 @@
 
 let
   inherit (sources.rea) version src;
-  npmDepsHash = "sha256-Xf/zcgWQ94bED6b93nqf07Q2fN3z6wRrmk8KMOeFUfo=";
+  npmDepsHash = "sha256-GrrAY4+1SClllsMRPkMR7PJopMKADHxD7+WU2VDbMLY=";
 in
 (buildNpmPackage.override { nodejs = nodejs_24; }) {
   pname = "rea-agents";

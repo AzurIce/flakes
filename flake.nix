@@ -97,12 +97,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Matrix 客户端（Qt6 + matrix-rust-sdk，非 Electron）；上游自带 flake 与 HM 模块
-    lightning = {
-      url = "github:Mizerd/lightning";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
-    };
+    # # Matrix 客户端（Qt6 + matrix-rust-sdk，非 Electron）；上游自带 flake 与 HM 模块
+    # lightning = {
+    #   url = "github:Mizerd/lightning";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    #   inputs.flake-parts.follows = "flake-parts";
+    # };
 
     linuxqq-wayland-fix = {
       url = "github:SHORiN-KiWATA/linuxqq-wayland-fix";
@@ -201,6 +201,7 @@
           config.allowUnfreePredicate =
             pkg:
             builtins.elem (pkg.pname or "") [
+              "antigravity-cli"
               "zcode"
               "chatgpt"
               "kimi-code-desktop"
@@ -218,6 +219,21 @@
       in
       {
         packages = {
+          antigravity-cli = pkgs.antigravity-cli.overrideAttrs (
+            prev:
+            let
+              source = sources."antigravity-cli-${system}";
+            in
+            {
+              version = lib.head (lib.splitString "-" source.version);
+              inherit (source) src;
+              # nvfetcher owns the sources and updates for this build.
+              passthru = { };
+              meta = prev.meta // {
+                platforms = [ system ];
+              };
+            }
+          );
           splitrail = import ./packages/splitrail.nix {
             inherit lib sources;
             inherit (pkgs) stdenvNoCC unzip;
@@ -291,7 +307,7 @@
             inherit (pkgs) appimageTools;
           };
           # 官方安装器 + FHS 运行器，见 packages/papertracker.nix
-          papertracker = pkgs.callPackage ./packages/papertracker.nix { };
+          papertracker = pkgs.callPackage ./packages/papertracker.nix { inherit sources; };
           # 上游只支持 x64 Linux；自带 build.sh，见 packages/raddbg.nix
           raddbg = pkgs.callPackage ./packages/raddbg.nix { inherit sources; };
         };
@@ -304,6 +320,8 @@
             age
             # for `just update` / `just update-dsh` / `just update-rea` / `just update-zcode`
             nvfetcher
+            curl
+            jq
             nodejs_24
             prefetch-npm-deps
             aria2

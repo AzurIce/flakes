@@ -8,10 +8,10 @@
 
 let
   pname = "zcode";
-  version = "4.0.0";
+  version = "4.2.1";
   src = fetchurl {
     url = "https://cdn-zcode.z.ai/zcode/electron/releases/${version}/linux-x64/ZCode-${version}-linux-x64.AppImage";
-    hash = "sha256-LO3F/O7h/8x0sAzKKSv6hlIs9yAbqLyT0MVQC2/vzEc=";
+    hash = "sha256-Ma4v5lm9LbTze2dUZbNZP4VAd2EyhNnwIsCYwUbWks0=";
   };
   contents = appimageTools.extract { inherit pname version src; };
 in
