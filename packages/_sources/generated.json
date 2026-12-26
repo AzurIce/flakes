@@ -8,11 +8,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-WAeL/z6E27KTr8TU2RjrRVAc+IoKEDw+ZPUcwWu6hIA=",
+            "sha256": "sha256-kPrV0xefeh+JmPqJe1P00jK2WTHWSu0bNr/zn2KwX4M=",
             "type": "url",
-            "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-4928579482550272/darwin-arm/cli_mac_arm64.tar.gz"
+            "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.5-6315821237141504/darwin-arm/cli_mac_arm64.tar.gz"
         },
-        "version": "1.6.0-4928579482550272"
+        "version": "1.6.5-6315821237141504"
     },
     "antigravity-cli-aarch64-linux": {
         "cargoLock": null,
@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-vI5GqKj6XoJ3ltxgE4ocbVzAwFlmecbtKLT9RGfTGJo=",
+            "sha256": "sha256-HuIe+lIGTG/uDSratyoiyrQjwmSOJOkzwFy9dsEPxOY=",
             "type": "url",
-            "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-4928579482550272/linux-arm/cli_linux_arm64.tar.gz"
+            "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.5-6315821237141504/linux-arm/cli_linux_arm64.tar.gz"
         },
-        "version": "1.6.0-4928579482550272"
+        "version": "1.6.5-6315821237141504"
     },
     "antigravity-cli-x86_64-linux": {
         "cargoLock": null,
@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-03jmOq2uX1I2oFi///a5dUbHLTyEn9iQ2Pov9KGPp9A=",
+            "sha256": "sha256-CvXeHk0oEV+nuGChIXqXXoAnj/x9mqxFrrVx7kspnwY=",
             "type": "url",
-            "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-4928579482550272/linux-x64/cli_linux_x64.tar.gz"
+            "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.5-6315821237141504/linux-x64/cli_linux_x64.tar.gz"
         },
-        "version": "1.6.0-4928579482550272"
+        "version": "1.6.5-6315821237141504"
     },
     "chatgpt-aarch64-linux": {
         "cargoLock": null,
@@ -113,11 +113,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-GitSXViSoaXHZVjRXRzFmbLa48T+UmbicXLD0V3ce40=",
+            "sha256": "sha256-3a4JPLRBcUCS6MMmk3ceFtuq/fSnNtnGO+I4k3GyR9c=",
             "type": "url",
-            "url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.3.tgz"
+            "url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.5.tgz"
         },
-        "version": "0.3.0-rc.3"
+        "version": "0.3.0-rc.5"
     },
     "kimi-code-desktop-x86_64-linux": {
         "cargoLock": null,
@@ -143,11 +143,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-bd8Kek4vABIxAzkuFyAneirtkv6Uyv46y4261aSej3I=",
+            "sha256": "sha256-KtA/sBN5IM0cGC16NwNYCee4sSwT/0K11nLy850/lWM=",
             "type": "url",
-            "url": "https://github.com/stablyai/orca/releases/download/v1.4.312/orca-linux.AppImage"
+            "url": "https://github.com/stablyai/orca/releases/download/v1.4.323/orca-linux.AppImage"
         },
-        "version": "1.4.312"
+        "version": "1.4.323"
     },
     "papertracker-setup-x86_64-linux": {
         "cargoLock": null,
@@ -203,11 +203,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-9ismfD9aR7XPLFYPiDtZn1ML4XKeWjO030dp6bMrH48=",
+            "sha256": "sha256-+/SouvVF0/Agx19pvEpCIsytXDClJsF9VHFtfHBp8gg=",
             "type": "url",
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-arm64.tar.gz"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-arm64.tar.gz"
         },
-        "version": "1.10.0"
+        "version": "1.12.0"
     },
     "pi-aarch64-linux": {
         "cargoLock": null,
@@ -218,11 +218,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ikgbOhZ/hEKBPiJjsfYCWplICsObHQL4QbRieosqqro=",
+            "sha256": "sha256-XDwC6/bfeRU7fbqWQrV/QoaOALxkOfQ8JYuAu2rCcLc=",
             "type": "url",
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-arm64.tar.gz"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-linux-arm64.tar.gz"
         },
-        "version": "1.10.0"
+        "version": "1.12.0"
     },
     "pi-x86_64-darwin": {
         "cargoLock": null,
@@ -233,11 +233,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-7wAhK7Y0f4HJwKsf3k0HupWP+yYHjgfmxiAqsZB/5OY=",
+            "sha256": "sha256-n4C6ZBp2XbyXJ5OX9BtjXgooiAlPynADHBMoUnVua8s=",
             "type": "url",
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-x64.tar.gz"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-x64.tar.gz"
         },
-        "version": "1.10.0"
+        "version": "1.12.0"
     },
     "pi-x86_64-linux": {
         "cargoLock": null,
@@ -248,11 +248,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-nTq2PIj5l0t0UmsgZZL1Cy725YWKUBbRdKAjSyimvYI=",
+            "sha256": "sha256-mT5Tnvi0mguQ5uor80NSGvHzQJF+S77vZsMLcXEaCWY=",
             "type": "url",
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-x64.tar.gz"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-linux-x64.tar.gz"
         },
-        "version": "1.10.0"
+        "version": "1.12.0"
     },
     "raddbg": {
         "cargoLock": null,
@@ -293,11 +293,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-uHfvTGqiXjGyHN7MgPh4+IQBvjXid9clwhQlUkGeUnI=",
+            "sha256": "sha256-iT1ClrwxIbqUY19LiDzkj5Rto1UifQB5X/gZ7vTFrdg=",
             "type": "url",
-            "url": "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.2/splitrail-v3.13.2-aarch64-apple-darwin.tar.gz"
+            "url": "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.3/splitrail-v3.13.3-aarch64-apple-darwin.tar.gz"
         },
-        "version": "3.13.2"
+        "version": "3.13.3"
     },
     "splitrail-aarch64-linux": {
         "cargoLock": null,
@@ -308,11 +308,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-0VZnziylCl+tBu+/yxayBtl1xEIZNBCdECtQwanx7DA=",
+            "sha256": "sha256-/c4o6ROWFTbYiSuDJAM6jIp1ITDp+I25RvRhqI7Pptg=",
             "type": "url",
-            "url": "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.2/splitrail-v3.13.2-aarch64-unknown-linux-musl.tar.gz"
+            "url": "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.3/splitrail-v3.13.3-aarch64-unknown-linux-musl.tar.gz"
         },
-        "version": "3.13.2"
+        "version": "3.13.3"
     },
     "splitrail-x86_64-darwin": {
         "cargoLock": null,
@@ -323,11 +323,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-yGvXcyUrHT6c14wiVDe33KRbajl62+EPlWxgdx/Q9mA=",
+            "sha256": "sha256-bbu15kAANFMZtpKVGWOcHrmYtud5YoXhQq+c6JJp+Qg=",
             "type": "url",
-            "url": "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.2/splitrail-v3.13.2-x86_64-apple-darwin.tar.gz"
+            "url": "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.3/splitrail-v3.13.3-x86_64-apple-darwin.tar.gz"
         },
-        "version": "3.13.2"
+        "version": "3.13.3"
     },
     "splitrail-x86_64-linux": {
         "cargoLock": null,
@@ -338,11 +338,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ilYf7Swj8losy8Y3mINU1tKnPBNCBWZWu8beYBO92Ww=",
+            "sha256": "sha256-O35Y4Gc54lbN8N1Y1CNL5RgdOYdHpYWIap7Wof3s2V4=",
             "type": "url",
-            "url": "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.2/splitrail-v3.13.2-x86_64-unknown-linux-musl.tar.gz"
+            "url": "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.3/splitrail-v3.13.3-x86_64-unknown-linux-musl.tar.gz"
         },
-        "version": "3.13.2"
+        "version": "3.13.3"
     },
     "step-code-aarch64-darwin": {
         "cargoLock": null,

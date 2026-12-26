@@ -4,10 +4,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
-    nur-freegoxing = {
-      url = "github:freegoxing/nur-packages";
-      flake = false;
-    };
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -17,21 +13,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    eza = {
-      url = "github:eza-community/eza";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-    };
     lian-li-linux.url = "git+https://github.com/sgtaziz/lian-li-linux";
 
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
     nix-darwin = {
@@ -65,11 +51,6 @@
       url = "github:lrworth/chromium-bin-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    paneru = {
-      url = "github:karinushka/paneru";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.nix-darwin.follows = "nix-darwin";
-    };
     claude-code = {
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -84,10 +65,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
     };
-    kimi-code = {
-      url = "github:MoonshotAI/kimi-code";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     herdr = {
       url = "github:ogulcancelik/herdr";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -101,7 +78,6 @@
     # lightning = {
     #   url = "github:Mizerd/lightning";
     #   inputs.nixpkgs.follows = "nixpkgs";
-    #   inputs.flake-parts.follows = "flake-parts";
     # };
 
     linuxqq-wayland-fix = {
@@ -136,7 +112,7 @@
     # - nixpkgs：OpenCode 依赖的 FOD 哈希是对着它自己 lock 的 nixpkgs 算的，
     #   follow 到我们的 unstable 会 hash mismatch
     # 另外钉 tag：main 上出现过 flake pin 与 electron pin 漂移导致 eval 直接 throw，tag 是配套好的
-    openchamber.url = "github:openchamber/openchamber/v2.8.1";
+    openchamber.url = "github:openchamber/openchamber/v2.12.0";
   };
 
   outputs =
@@ -144,10 +120,6 @@
     let
       host-inputs = inputs // {
         user = "azurice";
-        overlays = [
-          inputs.claude-code.overlays.default
-          inputs.codex-cli.overlays.default
-        ];
       };
     in
     {

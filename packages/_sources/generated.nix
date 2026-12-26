@@ -8,26 +8,26 @@
 {
   antigravity-cli-aarch64-darwin = {
     pname = "antigravity-cli-aarch64-darwin";
-    version = "1.6.0-4928579482550272";
+    version = "1.6.5-6315821237141504";
     src = fetchurl {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-4928579482550272/darwin-arm/cli_mac_arm64.tar.gz";
-      sha256 = "sha256-WAeL/z6E27KTr8TU2RjrRVAc+IoKEDw+ZPUcwWu6hIA=";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.5-6315821237141504/darwin-arm/cli_mac_arm64.tar.gz";
+      sha256 = "sha256-kPrV0xefeh+JmPqJe1P00jK2WTHWSu0bNr/zn2KwX4M=";
     };
   };
   antigravity-cli-aarch64-linux = {
     pname = "antigravity-cli-aarch64-linux";
-    version = "1.6.0-4928579482550272";
+    version = "1.6.5-6315821237141504";
     src = fetchurl {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-4928579482550272/linux-arm/cli_linux_arm64.tar.gz";
-      sha256 = "sha256-vI5GqKj6XoJ3ltxgE4ocbVzAwFlmecbtKLT9RGfTGJo=";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.5-6315821237141504/linux-arm/cli_linux_arm64.tar.gz";
+      sha256 = "sha256-HuIe+lIGTG/uDSratyoiyrQjwmSOJOkzwFy9dsEPxOY=";
     };
   };
   antigravity-cli-x86_64-linux = {
     pname = "antigravity-cli-x86_64-linux";
-    version = "1.6.0-4928579482550272";
+    version = "1.6.5-6315821237141504";
     src = fetchurl {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-4928579482550272/linux-x64/cli_linux_x64.tar.gz";
-      sha256 = "sha256-03jmOq2uX1I2oFi///a5dUbHLTyEn9iQ2Pov9KGPp9A=";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.5-6315821237141504/linux-x64/cli_linux_x64.tar.gz";
+      sha256 = "sha256-CvXeHk0oEV+nuGChIXqXXoAnj/x9mqxFrrVx7kspnwY=";
     };
   };
   chatgpt-aarch64-linux = {
@@ -64,10 +64,10 @@
   };
   dsh = {
     pname = "dsh";
-    version = "0.3.0-rc.3";
+    version = "0.3.0-rc.5";
     src = fetchurl {
-      url = "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.3.tgz";
-      sha256 = "sha256-GitSXViSoaXHZVjRXRzFmbLa48T+UmbicXLD0V3ce40=";
+      url = "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.5.tgz";
+      sha256 = "sha256-3a4JPLRBcUCS6MMmk3ceFtuq/fSnNtnGO+I4k3GyR9c=";
     };
   };
   kimi-code-desktop-x86_64-linux = {
@@ -80,10 +80,10 @@
   };
   orca-x86_64-linux = {
     pname = "orca-x86_64-linux";
-    version = "1.4.312";
+    version = "1.4.323";
     src = fetchurl {
-      url = "https://github.com/stablyai/orca/releases/download/v1.4.312/orca-linux.AppImage";
-      sha256 = "sha256-bd8Kek4vABIxAzkuFyAneirtkv6Uyv46y4261aSej3I=";
+      url = "https://github.com/stablyai/orca/releases/download/v1.4.323/orca-linux.AppImage";
+      sha256 = "sha256-KtA/sBN5IM0cGC16NwNYCee4sSwT/0K11nLy850/lWM=";
     };
   };
   papertracker-setup-x86_64-linux = {
@@ -112,34 +112,34 @@
   };
   pi-aarch64-darwin = {
     pname = "pi-aarch64-darwin";
-    version = "1.10.0";
+    version = "1.12.0";
     src = fetchurl {
-      url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-arm64.tar.gz";
-      sha256 = "sha256-9ismfD9aR7XPLFYPiDtZn1ML4XKeWjO030dp6bMrH48=";
+      url = "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-arm64.tar.gz";
+      sha256 = "sha256-+/SouvVF0/Agx19pvEpCIsytXDClJsF9VHFtfHBp8gg=";
     };
   };
   pi-aarch64-linux = {
     pname = "pi-aarch64-linux";
-    version = "1.10.0";
+    version = "1.12.0";
     src = fetchurl {
-      url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-arm64.tar.gz";
-      sha256 = "sha256-ikgbOhZ/hEKBPiJjsfYCWplICsObHQL4QbRieosqqro=";
+      url = "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-linux-arm64.tar.gz";
+      sha256 = "sha256-XDwC6/bfeRU7fbqWQrV/QoaOALxkOfQ8JYuAu2rCcLc=";
     };
   };
   pi-x86_64-darwin = {
     pname = "pi-x86_64-darwin";
-    version = "1.10.0";
+    version = "1.12.0";
     src = fetchurl {
-      url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-x64.tar.gz";
-      sha256 = "sha256-7wAhK7Y0f4HJwKsf3k0HupWP+yYHjgfmxiAqsZB/5OY=";
+      url = "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-x64.tar.gz";
+      sha256 = "sha256-n4C6ZBp2XbyXJ5OX9BtjXgooiAlPynADHBMoUnVua8s=";
     };
   };
   pi-x86_64-linux = {
     pname = "pi-x86_64-linux";
-    version = "1.10.0";
+    version = "1.12.0";
     src = fetchurl {
-      url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-x64.tar.gz";
-      sha256 = "sha256-nTq2PIj5l0t0UmsgZZL1Cy725YWKUBbRdKAjSyimvYI=";
+      url = "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-linux-x64.tar.gz";
+      sha256 = "sha256-mT5Tnvi0mguQ5uor80NSGvHzQJF+S77vZsMLcXEaCWY=";
     };
   };
   raddbg = {
@@ -160,34 +160,34 @@
   };
   splitrail-aarch64-darwin = {
     pname = "splitrail-aarch64-darwin";
-    version = "3.13.2";
+    version = "3.13.3";
     src = fetchurl {
-      url = "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.2/splitrail-v3.13.2-aarch64-apple-darwin.tar.gz";
-      sha256 = "sha256-uHfvTGqiXjGyHN7MgPh4+IQBvjXid9clwhQlUkGeUnI=";
+      url = "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.3/splitrail-v3.13.3-aarch64-apple-darwin.tar.gz";
+      sha256 = "sha256-iT1ClrwxIbqUY19LiDzkj5Rto1UifQB5X/gZ7vTFrdg=";
     };
   };
   splitrail-aarch64-linux = {
     pname = "splitrail-aarch64-linux";
-    version = "3.13.2";
+    version = "3.13.3";
     src = fetchurl {
-      url = "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.2/splitrail-v3.13.2-aarch64-unknown-linux-musl.tar.gz";
-      sha256 = "sha256-0VZnziylCl+tBu+/yxayBtl1xEIZNBCdECtQwanx7DA=";
+      url = "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.3/splitrail-v3.13.3-aarch64-unknown-linux-musl.tar.gz";
+      sha256 = "sha256-/c4o6ROWFTbYiSuDJAM6jIp1ITDp+I25RvRhqI7Pptg=";
     };
   };
   splitrail-x86_64-darwin = {
     pname = "splitrail-x86_64-darwin";
-    version = "3.13.2";
+    version = "3.13.3";
     src = fetchurl {
-      url = "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.2/splitrail-v3.13.2-x86_64-apple-darwin.tar.gz";
-      sha256 = "sha256-yGvXcyUrHT6c14wiVDe33KRbajl62+EPlWxgdx/Q9mA=";
+      url = "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.3/splitrail-v3.13.3-x86_64-apple-darwin.tar.gz";
+      sha256 = "sha256-bbu15kAANFMZtpKVGWOcHrmYtud5YoXhQq+c6JJp+Qg=";
     };
   };
   splitrail-x86_64-linux = {
     pname = "splitrail-x86_64-linux";
-    version = "3.13.2";
+    version = "3.13.3";
     src = fetchurl {
-      url = "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.2/splitrail-v3.13.2-x86_64-unknown-linux-musl.tar.gz";
-      sha256 = "sha256-ilYf7Swj8losy8Y3mINU1tKnPBNCBWZWu8beYBO92Ww=";
+      url = "https://github.com/Piebald-AI/splitrail/releases/download/v3.13.3/splitrail-v3.13.3-x86_64-unknown-linux-musl.tar.gz";
+      sha256 = "sha256-O35Y4Gc54lbN8N1Y1CNL5RgdOYdHpYWIap7Wof3s2V4=";
     };
   };
   step-code-aarch64-darwin = {
