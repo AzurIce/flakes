@@ -3,12 +3,6 @@ inputs@{ user, pkgs, ... }:
 let
   # # llama.cpp CUDA 后端构建（只编 sm_89，见 configuration.nix 的 cudaCapabilities）
   # llama-cpp-cuda = pkgs.llama-cpp.override { cudaSupport = true; };
-  # hf CLI：python env 直接放进 home.packages 会触发新版 module system 的
-  # package 类型检查误报（types.nix listOf v2 求值路径），symlinkJoin 包装后正常
-  hf-cli = pkgs.symlinkJoin {
-    name = "hf-cli";
-    paths = [ (pkgs.python3.withPackages (ps: [ ps."huggingface-hub" ])) ];
-  };
   # QQ 在 Hyprland + fcitx5 下需要显式补齐输入法环境；Wayland 剪贴板由
   # linuxqq-wayland-fix 在运行时注入修复，不改变 QQ 的 Wayland 后端。
   qq-imefix = pkgs.symlinkJoin {
@@ -97,10 +91,8 @@ in
       kicad
 
       (callPackage ../../packages/bambu-studio.nix { })
-      # (import inputs.nur-freegoxing { inherit pkgs; }).lceda-pro
       mold
       zed-editor
-      # Obsidian 1.15.1 在 nixpkgs 中已固定使用 Electron 43。
       obsidian
 
       godot_4
@@ -122,7 +114,7 @@ in
 
       # # 本地推理：llama.cpp（CUDA）+ hf 模型下载 + 起服务包装器
       # llama-cpp-cuda
-      hf-cli
+      (pkgs.python3.withPackages (ps: [ ps."huggingface-hub" ]))
       # (writeShellScriptBin "llama-serve" ''
       #   # llama-server：OpenAI 兼容 API(http://127.0.0.1:8010/v1) + 内置 WebUI(/)
       #   # 参数原样透传给 llama-server，例如：

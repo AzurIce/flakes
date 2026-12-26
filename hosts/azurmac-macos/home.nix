@@ -23,12 +23,10 @@ in
     ../../home/programs/helix.nix
     ../../home/programs/nvim.nix
 
-    # ../../home/programs/rio.nix
     #../../modules/programs/maa/home.nix
     # ../../modules/programs/kitty.nix
     #../../modules/programs/rime.nix
     # ../../modules/programs/obs-studio/home.nix
-    # inputs.paneru.homeModules.paneru
   ];
 
   programs.omniwm.enable = true;
@@ -37,37 +35,6 @@ in
   xdg.configFile."omniwm".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/omniwm";
 
   xdg.configFile."ghostty".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/ghostty";
-  # services.paneru = {
-  #   enable = true;
-  #   # Equivalent to what you would put into `~/.paneru` (See Configuration options below).
-  #   settings = {
-  #     options = {
-  #       preset_column_widths = [
-  #         0.25
-  #         0.33
-  #         0.5
-  #         0.66
-  #         0.75
-  #       ];
-  #       swipe_gesture_fingers = 4;
-  #       animation_speed = 4000;
-  #     };
-  #     bindings = {
-  #       window_focus_west = "alt - h";
-  #       window_focus_east = "alt - l";
-  #       window_focus_north = "alt - k";
-  #       window_focus_south = "alt - j";
-  #       window_swap_west = "alt + shift - h";
-  #       window_swap_east = "alt + shift - l";
-  #       window_center = "alt - c";
-  #       window_resize = "alt - r";
-  #       window_fullwidth = "alt - f";
-  #       window_manage = "alt + shift - space";
-  #       window_stack = "alt - ]";
-  #       window_unstack = "alt + shift - ]";
-  #     };
-  #   };
-  # };
 
   home = {
     username = "${user}";

@@ -46,10 +46,6 @@ let
   ];
 in
 {
-  imports = [
-    ./splitrail.nix
-  ];
-
   programs.opencode = {
     enable = true;
     # 全局 CLI 与 OpenChamber 使用同一个上游构建，避免共用配置和数据时版本分叉。
@@ -76,7 +72,6 @@ in
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.pi
       inputs.cc-statusline.packages.${pkgs.stdenv.hostPlatform.system}.default
-      # inputs.kimi-code.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.splitrail
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.dsh
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.rea
